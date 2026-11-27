@@ -155,12 +155,12 @@ vim.api.nvim_create_autocmd("FocusGained", {
 
 -- Activate ember at startup.
 -- M.apply("ember")
-M.apply("vscode")
+-- M.apply("vscode")
 -- M.apply("soviet")
 -- M.apply("mellifluous")
 
--- NEEDS LIGHT THEMES, CURRENTLY JUST DARK
+-- These themes is fine as one theme. Okay in light/dark
 -- M.apply("school")
--- M.apply("onedark-zed")
+M.apply("onedark-zed")
 
 -- require("config.transparency")
