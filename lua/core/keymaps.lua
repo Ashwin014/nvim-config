@@ -214,7 +214,7 @@ imap("jj", "<Esc>")
 -- end, { desc = "Open current file externally" })
 
 -- quickly jump to init.lua & wezterm.lua
-nmap("<leader>.c", "<cmd>edit $MYVIMRC<cr>", { desc = "Edit init.lua" })
+nmap("<leader>.i", "<cmd>edit $MYVIMRC<cr>", { desc = "Edit init.lua" })
 nmap("<leader>.w", "<cmd>edit ~/.config/wezterm/wezterm.lua<cr>", { desc = "Edit wezterm.lua" })
 
 -- nmap("<leader>cf", function()
