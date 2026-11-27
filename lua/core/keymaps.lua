@@ -41,9 +41,9 @@ nmap("<C-Right>", "<cmd>vertical resize +5<cr>", { desc = "Resize right" })
 
 -- nmap("<leader>bn", ":bn<CR>", { desc = "Goto next buffer" })
 -- nmap("<leader>bp", ":bp<CR>", { desc = "Goto prev buffer" })
--- nmap("<leader>bd", ":bd<CR>", { desc = "Delete buffer" })
-nmap("<leader>.bd", ":bd<CR>", { desc = "Delete buffer" })
--- nmap("<leader>bs", ":b#<CR>", { desc = "Switch buffers" })
+nmap("<leader>bd", ":bd<CR>", { desc = "Delete buffer" })
+-- nmap("<leader>.bd", ":bd<CR>", { desc = "Delete buffer" })
+nmap("<leader>bs", ":b#<CR>", { desc = "Switch buffers" })
 
 -- nmap("<A-Left>", "<C-o>")
 -- nmap("<A-Right>", "<C-i>")
@@ -59,8 +59,8 @@ vim.api.nvim_create_user_command("CloseOtherBuffers", function()
 end, {})
 
 -- Optional: Map it to <leader>bo (Buffer Only)
--- nmap("<leader>bo", ":CloseOtherBuffers<CR>", { silent = true, desc = "Close all other buffers" })
-nmap("<leader>.bo", ":CloseOtherBuffers<CR>", { silent = true, desc = "Close all other buffers" })
+nmap("<leader>bo", ":CloseOtherBuffers<CR>", { silent = true, desc = "Close all other buffers" })
+-- nmap("<leader>.bo", ":CloseOtherBuffers<CR>", { silent = true, desc = "Close all other buffers" })
 
 -----------------------------------------------------------
 
