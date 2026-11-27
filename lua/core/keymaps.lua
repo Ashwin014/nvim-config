@@ -211,18 +211,18 @@ imap("jj", "<Esc>")
 
 -- Video, audio and everything else: open with the system app.
 -- `gx` (native) opens the URL/file under the cursor; in Oil, `gx` opens the file.
--- nmap("<leader>E", function()
--- 	vim.ui.open(vim.fn.expand("%:p"))
--- end, { desc = "Open current file externally" })
+nmap("<leader>.e", function()
+	vim.ui.open(vim.fn.expand("%:p"))
+end, { desc = "Open current file externally" })
 
 -- quickly jump to init.lua & wezterm.lua
 nmap("<leader>.i", "<cmd>edit $MYVIMRC<cr>", { desc = "Edit init.lua" })
 nmap("<leader>.w", "<cmd>edit ~/.config/wezterm/wezterm.lua<cr>", { desc = "Edit wezterm.lua" })
 
--- nmap("<leader>cf", function()
--- 	vim.fn.setreg("+", vim.fn.expand("%"))
--- 	print("Copied relative path!")
--- end)
+nmap("<leader>.c", function()
+	vim.fn.setreg("+", vim.fn.expand("%"))
+	print("Copied relative path!")
+end, { desc = "Copy relative path" })
 
 -----------------------------------------------------------
 
