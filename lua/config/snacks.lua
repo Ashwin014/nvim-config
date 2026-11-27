@@ -81,7 +81,7 @@ local maps = {
 		desc = "Find images / pdfs (with preview)",
 	},
 	D = { fn = Snacks.dashboard, desc = "Open dashboard" },
-	e = { fn = Snacks.explorer, desc = "File tree" },
+	-- e = { fn = Snacks.explorer, desc = "File tree" },
 	G = { fn = Snacks.lazygit, desc = "Lazygit" },
 	un = { fn = Snacks.notifier.show_history, desc = "Notification history" },
 }
