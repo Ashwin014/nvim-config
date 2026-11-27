@@ -74,7 +74,7 @@ require("snacks").setup({
 ---------------------------------------------------------------------
 local maps = {
 	-- ui = { fn = Snacks.image.hover, desc = "Preview image under cursor" },
-	z = { fn = Snacks.zen, args = { win = { width = 90 }, toggles = { dim = false } }, desc = "Zen mode" }, -- change 100 to set the text width
+	-- z = { fn = Snacks.zen, args = { win = { width = 90 }, toggles = { dim = false } }, desc = "Zen mode" }, -- change 100 to set the text width
 	-- fi = {
 	-- 	fn = Snacks.picker.files,
 	-- 	args = { ft = { "png", "jpg", "jpeg", "gif", "webp", "bmp", "pdf" } },
@@ -82,8 +82,8 @@ local maps = {
 	-- },
 	-- D = { fn = Snacks.dashboard, desc = "Open dashboard" },
 	-- e = { fn = Snacks.explorer, desc = "File tree" },
-	G = { fn = Snacks.lazygit, desc = "Lazygit" },
-	un = { fn = Snacks.notifier.show_history, desc = "Notification history" },
+	-- G = { fn = Snacks.lazygit, desc = "Lazygit" },
+	-- un = { fn = Snacks.notifier.show_history, desc = "Notification history" },
 }
 
 for key, opts in pairs(maps) do

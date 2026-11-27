@@ -6,7 +6,7 @@ require("telescope").setup({
 			prompt_position = "top",
 			flex = {
 				flip_columns = 210,
-			}
+			},
 		},
 	},
 })
@@ -19,17 +19,17 @@ local map = vim.keymap.set
 -- 	tb.find_files({ cwd = vim.fn.expand("%:p:h") })
 -- end, { desc = "Telescope: Find files in current buffer directory" })
 --
-map("n", "<leader>F", function()
-	tb.find_files({ cwd = vim.fn.expand("%:p:h") })
-end, { desc = "Telescope: Find files in current buffer directory" })
-
-map("v", "<leader>/", function()
-	local saved = vim.fn.getreg("v")
-	vim.cmd('normal! "vy')
-	local selection = vim.fn.getreg("v")
-	vim.fn.setreg("v", saved)
-	require("telescope.builtin").grep_string({ search = selection })
-end, { desc = "Telescope: Grep selection" })
+-- map("n", "<leader>F", function()
+-- 	tb.find_files({ cwd = vim.fn.expand("%:p:h") })
+-- end, { desc = "Telescope: Find files in current buffer directory" })
+--
+-- map("v", "<leader>/", function()
+-- 	local saved = vim.fn.getreg("v")
+-- 	vim.cmd('normal! "vy')
+-- 	local selection = vim.fn.getreg("v")
+-- 	vim.fn.setreg("v", saved)
+-- 	require("telescope.builtin").grep_string({ search = selection })
+-- end, { desc = "Telescope: Grep selection" })
 
 -- All the simple ones
 local maps = {
@@ -46,17 +46,17 @@ local maps = {
 	-- fk = { tb.keymaps, "Keymaps" },
 	-- fc = { tb.resume, "Resume" },
 	--
-	f = { tb.find_files, "Find files" },
-	b = { tb.buffers, "Buffers" },
-	o = { tb.oldfiles, "Recent files" },
-	-- sw = { tb.grep_string, "Grep word" },
-	h = { tb.help_tags, "Help" },
-	s = { tb.lsp_document_symbols, "Symbols (file)" },
-	S = { tb.lsp_dynamic_workspace_symbols, "Symbols (project)" },
-	d = { tb.diagnostics, "Diagnostics" },
-	-- lr = { tb.lsp_references, "References" },
-	k = { tb.keymaps, "Keymaps" },
-	j = { tb.jumplist, "Jumplist" },
+	-- f = { tb.find_files, "Find files" },
+	-- b = { tb.buffers, "Buffers" },
+	-- o = { tb.oldfiles, "Recent files" },
+	-- -- sw = { tb.grep_string, "Grep word" },
+	-- h = { tb.help_tags, "Help" },
+	-- s = { tb.lsp_document_symbols, "Symbols (file)" },
+	-- S = { tb.lsp_dynamic_workspace_symbols, "Symbols (project)" },
+	-- d = { tb.diagnostics, "Diagnostics" },
+	-- -- lr = { tb.lsp_references, "References" },
+	-- k = { tb.keymaps, "Keymaps" },
+	-- j = { tb.jumplist, "Jumplist" },
 }
 
 for key, spec in pairs(maps) do
@@ -65,5 +65,5 @@ for key, spec in pairs(maps) do
 	})
 end
 
-map("n", "<leader>'", tb.resume, { desc = "Telescope: Resume" })
-map("n", "<leader>/", tb.live_grep, { desc = "Telescope: Grep" })
+-- map("n", "<leader>'", tb.resume, { desc = "Telescope: Resume" })
+-- map("n", "<leader>/", tb.live_grep, { desc = "Telescope: Grep" })
