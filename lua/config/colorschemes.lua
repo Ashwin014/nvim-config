@@ -93,6 +93,7 @@ local colorscheme_for = {
 	vscode = "vscode",
 	school = "school",
 	mellifluous = "mellifluous",
+	["onedark-zed"] = "onedark-zed",
 }
 -- #endregion
 
