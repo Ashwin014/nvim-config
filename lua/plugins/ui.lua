@@ -11,6 +11,11 @@ return {
 	{ "ellisonleao/gruvbox.nvim" },
 	{ "rezniqov/soviet.nvim" },
 	{ "ramojus/mellifluous.nvim" },
+	{
+		"daaanny90/zed.nvim",
+		lazy = false,
+		priority = 1000,
+	},
 
 	-- UI
 	{

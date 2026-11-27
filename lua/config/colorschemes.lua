@@ -83,6 +83,13 @@ local theme_setup = {
 	mellifluous = function(bg)
 		require("mellifluous").setup({})
 	end,
+
+	["zed-one-dark"] = function(bg)
+		require("zed").setup({
+			variant = "one-dark",
+			italic_comments = true,
+		})
+	end,
 }
 
 -- Map a theme key to the actual `:colorscheme` name.  Most themes load by
@@ -94,6 +101,7 @@ local colorscheme_for = {
 	school = "school",
 	mellifluous = "mellifluous",
 	["onedark-zed"] = "onedark-zed",
+	["zed-one-dark"] = "zed-one-dark",
 }
 -- #endregion
 
@@ -162,6 +170,7 @@ vim.api.nvim_create_autocmd("FocusGained", {
 
 -- These themes is fine as one theme. Okay in light/dark
 -- M.apply("school")
-M.apply("onedark-zed")
+-- M.apply("onedark-zed")
+M.apply("zed-one-dark")
 
 -- require("config.transparency")
