@@ -22,10 +22,12 @@ require("grug-far").setup({
 	},
 })
 
-vim.keymap.set("n", "<leader>.sr", function()
+-- vim.keymap.set("n", "<leader>.sr", function()
+vim.keymap.set("n", "<leader>/", function()
 	require("grug-far").open()
 end, { desc = "Search and replace" })
 
-vim.keymap.set("v", "<leader>.sr", function()
+-- vim.keymap.set("v", "<leader>.sr", function()
+vim.keymap.set("v", "<leader>/", function()
 	require("grug-far").with_visual_selection()
 end, { desc = "Search and replace (selection)" })
