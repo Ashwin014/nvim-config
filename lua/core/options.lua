@@ -45,5 +45,3 @@ o.timeoutlen = 100
 -- o.listchars:append("space:·")
 -- o.scrolloff = 999
 o.cursorline = true
-o.grepprg = "rg --vimgrep --smart-case"
-o.grepformat = "%f:%l:%c:%m"

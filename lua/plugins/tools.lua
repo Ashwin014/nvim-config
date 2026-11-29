@@ -15,6 +15,7 @@ return {
 	{
 		"MagicDuck/grug-far.nvim",
 		cmd = "GrugFar",
+		lazy = false,
 		config = function()
 			require("config.grugfar")
 		end,
