@@ -66,4 +66,4 @@ for key, spec in pairs(maps) do
 end
 
 -- map("n", "<leader>'", tb.resume, { desc = "Telescope: Resume" })
--- map("n", "<leader>/", tb.live_grep, { desc = "Telescope: Grep" })
+map("n", "<leader>/", tb.live_grep, { desc = "Telescope: Grep" })
