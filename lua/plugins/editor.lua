@@ -2,7 +2,7 @@ return {
 	{
 		"smoka7/hop.nvim",
 		cmd = { "HopWord", "HopChar1", "HopLine" },
-		lazy = false,
+		-- lazy = false,
 		config = function()
 			require("config.hop")
 		end,
