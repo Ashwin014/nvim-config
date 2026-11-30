@@ -24,6 +24,7 @@ return {
 		"ThePrimeagen/harpoon",
 		branch = "harpoon2",
 		cmd = { "Harpoon" },
+		lazy = false,
 		config = function()
 			require("config.harpoon")
 		end,
