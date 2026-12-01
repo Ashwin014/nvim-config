@@ -33,8 +33,8 @@ local function apply()
 		"VertSplit",
 		"Pmenu",
 		"Directory",
-		-- "LspInlayHint",
-		-- "LspInfoBorder",
+		"LspInlayHint",
+		"LspInfoBorder",
 
 		-- Telescope
 		"TelescopeNormal",
