@@ -174,3 +174,9 @@ vim.api.nvim_create_autocmd("FocusGained", {
 M.apply("zed-one-dark")
 
 -- require("config.transparency")
+
+local function set_hint_hl()
+	vim.api.nvim_set_hl(0, "LspInlayHint", { fg = "#5D636F", bg = "NONE", italic = true })
+end
+set_hint_hl()
+vim.api.nvim_create_autocmd("ColorScheme", { callback = set_hint_hl })
