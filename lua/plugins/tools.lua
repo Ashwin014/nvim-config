@@ -30,13 +30,6 @@ return {
 		end,
 	},
 	{
-		"rmagatti/goto-preview",
-		lazy = false,
-		config = function()
-			require("config.goto-preview")
-		end,
-	},
-	{
 		"mmikeww/autohotkey.vim",
 	},
 }
