@@ -71,14 +71,14 @@ vim.api.nvim_create_autocmd("LspAttach", {
 			vim.keymap.set("n", lhs, rhs, { buffer = buf, desc = desc })
 		end
 
-		map("gd", vim.lsp.buf.definition, "Goto definition")
-		map("gD", vim.lsp.buf.declaration, "Goto declaration")
-		map("<leader>ld", vim.diagnostic.open_float, "Line diagnostics")
-		map("<leader>lq", vim.diagnostic.setqflist, "Diagnostics to quickfix")
-		map("gr", vim.lsp.buf.references, "Goto references")
-		map("gi", vim.lsp.buf.implementation, "Goto implementation")
-		map("<leader>ci", vim.lsp.buf.incoming_calls, "Incoming calls")
-		map("<leader>co", vim.lsp.buf.outgoing_calls, "Outgoing calls")
+		-- map("gd", vim.lsp.buf.definition, "Goto definition")
+		-- map("gD", vim.lsp.buf.declaration, "Goto declaration")
+		-- map("<leader>ld", vim.diagnostic.open_float, "Line diagnostics")
+		-- map("<leader>lq", vim.diagnostic.setqflist, "Diagnostics to quickfix")
+		-- map("gr", vim.lsp.buf.references, "Goto references")
+		-- map("gi", vim.lsp.buf.implementation, "Goto implementation")
+		-- map("<leader>ci", vim.lsp.buf.incoming_calls, "Incoming calls")
+		-- map("<leader>co", vim.lsp.buf.outgoing_calls, "Outgoing calls")
 
 		if client and client:supports_method("textDocument/inlayHint") then
 			vim.lsp.inlay_hint.enable(true, { bufnr = buf })
