@@ -171,6 +171,7 @@ vim.api.nvim_create_autocmd("FocusGained", {
 -- These themes is fine as one theme. Okay in light/dark
 -- M.apply("school")
 -- M.apply("onedark-zed")
+
 M.apply("zed-one-dark")
 
 -- require("config.transparency")
