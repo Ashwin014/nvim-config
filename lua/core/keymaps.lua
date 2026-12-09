@@ -132,6 +132,8 @@ nmap("<C-b>", "<C-b>zz")
 nmap("n", "nzzzv")
 nmap("N", "Nzzzv")
 
+nmap("G", "Gzz")
+
 -- xmap("<leader>p", '"_dP', { desc = "paste over selection without losing your yank" })
 -- keep last yanked when pasting
 vmap("p", '"_dP', { noremap = true, silent = true })
