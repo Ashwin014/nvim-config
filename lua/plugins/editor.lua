@@ -20,12 +20,12 @@ return {
 			require("config.aerial")
 		end,
 	},
-	{
-		"nvim-tree/nvim-tree.lua",
-		config = function()
-			require("config.nvim-tree")
-		end,
-	},
+	-- {
+	-- 	"nvim-tree/nvim-tree.lua",
+	-- 	config = function()
+	-- 		require("config.nvim-tree")
+	-- 	end,
+	-- },
 	{
 		"Wansmer/treesj",
 		cmd = { "TSJToggle", "TSJ" },
