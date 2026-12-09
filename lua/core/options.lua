@@ -37,8 +37,8 @@ o.backspace = { "start", "eol", "indent" }
 o.laststatus = 3
 o.showcmd = true
 o.showcmdloc = "statusline"
+o.timeoutlen = 300
 o.ttimeoutlen = 10
-o.timeoutlen = 100
 -- o.colorcolumn = "100"
 -- o.list = true
 -- o.listchars:append("leadmultispace:·")
