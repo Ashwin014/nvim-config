@@ -45,6 +45,7 @@ local maps = {
 	fR = { tb.lsp_references, "References" },
 	fk = { tb.keymaps, "Keymaps" },
 	fc = { tb.resume, "Resume" },
+	fj = { tb.jumplist, "Jumplist" },
 
 	-- f = { tb.find_files, "Find files" },
 	-- b = { tb.buffers, "Buffers" },
