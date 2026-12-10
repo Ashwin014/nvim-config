@@ -166,15 +166,15 @@ vim.api.nvim_create_autocmd("FocusGained", {
 -- M.apply("ember")
 -- M.apply("vscode")
 -- M.apply("soviet")
--- M.apply("mellifluous")
+M.apply("mellifluous")
 
 -- These themes is fine as one theme. Okay in light/dark
 -- M.apply("school")
 -- M.apply("onedark-zed")
 
-M.apply("zed-one-dark")
+-- M.apply("zed-one-dark")
 
-require("config.transparency")
+-- require("config.transparency")
 
 -- Remove BG of inlay hints to match zed-one-dark them
 local function set_hint_hl()
