@@ -174,7 +174,7 @@ M.apply("mellifluous")
 
 -- M.apply("zed-one-dark")
 
--- require("config.transparency")
+require("config.transparency")
 
 -- Remove BG of inlay hints to match zed-one-dark them
 local function set_hint_hl()
