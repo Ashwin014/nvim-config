@@ -9,6 +9,7 @@ return {
 	},
 	{
 		"kylechui/nvim-surround",
+		event = "VeryLazy",
 		config = function()
 			require("config.surround")
 		end,
@@ -35,6 +36,7 @@ return {
 	},
 	{
 		"windwp/nvim-autopairs",
+		keys = { { "<leader>.tp", desc = "Toggle autopairs" } },
 		config = function()
 			require("config.autopairs")
 		end,
