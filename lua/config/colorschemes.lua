@@ -3,34 +3,44 @@
 -- Detect whether the OS is currently using a dark or light theme.
 -- Supports Windows (registry), macOS (defaults), and Linux (gsettings).
 --
-local function is_dark_mode()
+--- Asynchronously detect the OS background ("dark" or "light") and invoke `callback(bg)`.
+local function detect_system_background(callback)
+	local cmd, parse
 	if vim.fn.has("win32") == 1 then
-		local handle = io.popen(
-			'reg query "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize" /v AppsUseLightTheme 2>nul'
-		)
-		if handle then
-			local result = handle:read("*a") or ""
-			handle:close()
-			if result:match("0x0") then
-				return true
+		cmd = {
+			"reg",
+			"query",
+			"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize",
+			"/v",
+			"AppsUseLightTheme",
+		}
+		parse = function(stdout)
+			if stdout:match("0x0") then
+				return "dark"
 			end
-			if result:match("0x1") then
-				return false
+			if stdout:match("0x1") then
+				return "light"
 			end
+			return "light"
 		end
 	elseif vim.fn.has("mac") == 1 then
-		local r = vim.fn.system("defaults read -g AppleInterfaceStyle 2>/dev/null")
-		return (r or ""):match("Dark") ~= nil
+		cmd = { "defaults", "read", "-g", "AppleInterfaceStyle" }
+		parse = function(stdout)
+			return stdout:match("Dark") and "dark" or "light"
+		end
 	else
-		local r = vim.fn.system("gsettings get org.gnome.desktop.interface color-scheme 2>/dev/null")
-		return (r or ""):match("dark") ~= nil
+		cmd = { "gsettings", "get", "org.gnome.desktop.interface", "color-scheme" }
+		parse = function(stdout)
+			return stdout:match("dark") and "dark" or "light"
+		end
 	end
-	return false
-end
 
---- Return "dark" or "light" based on the current system theme.
-local function system_background()
-	return is_dark_mode() and "dark" or "light"
+	pcall(vim.system, cmd, { text = true }, function(res)
+		local bg = parse(res.stdout or "")
+		vim.schedule(function()
+			callback(bg)
+		end)
+	end)
 end
 -- #endregion
 
@@ -110,13 +120,13 @@ local M = {}
 --- Apply a theme keyed by `name`.  Sets `vim.o.background` first (required
 -- by ember-auto before it loads), runs that theme's setup, then loads the
 -- colorscheme.
-function M.apply(name)
-	local bg = system_background()
-	vim.o.background = bg
+function M.apply(name, bg)
+	local active_bg = bg or vim.o.background
+	vim.o.background = active_bg
 
 	local setup = theme_setup[name]
 	if setup then
-		setup(bg)
+		setup(active_bg)
 	end
 
 	local scheme = colorscheme_for[name]
@@ -127,6 +137,14 @@ function M.apply(name)
 	end
 
 	M.current_theme = name
+
+	if not bg then
+		detect_system_background(function(new_bg)
+			if vim.o.background ~= new_bg and M.current_theme == name then
+				M.apply(name, new_bg)
+			end
+		end)
+	end
 end
 
 -- #region refresh UI plugins on colorscheme change
@@ -150,14 +168,18 @@ vim.api.nvim_create_autocmd("ColorScheme", {
 --
 vim.api.nvim_create_autocmd("FocusGained", {
 	callback = function()
-		local new_bg = system_background()
-		if vim.o.background ~= new_bg and M.current_theme then
-			M.apply(M.current_theme)
-			vim.schedule(function()
-				pcall(dofile, vim.fn.stdpath("config") .. "/lua/config/lualine.lua")
-				pcall(dofile, vim.fn.stdpath("config") .. "/lua/config/indent-blankline.lua")
-			end)
+		if not M.current_theme then
+			return
 		end
+		detect_system_background(function(new_bg)
+			if vim.o.background ~= new_bg and M.current_theme then
+				M.apply(M.current_theme, new_bg)
+				vim.schedule(function()
+					pcall(dofile, vim.fn.stdpath("config") .. "/lua/config/lualine.lua")
+					pcall(dofile, vim.fn.stdpath("config") .. "/lua/config/indent-blankline.lua")
+				end)
+			end
+		end)
 	end,
 })
 -- #endregion

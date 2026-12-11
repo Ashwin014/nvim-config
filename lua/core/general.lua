@@ -44,7 +44,7 @@ vim.api.nvim_create_autocmd("FileType", {
 })
 
 -- ide like highlight when stopping cursor
-vim.api.nvim_create_autocmd("CursorMoved", {
+vim.api.nvim_create_autocmd("CursorHold", {
 	group = vim.api.nvim_create_augroup("LspReferenceHighlight", { clear = true }),
 	desc = "highlight references under cursor",
 	callback = function()
@@ -68,10 +68,10 @@ vim.api.nvim_create_autocmd("CursorMoved", {
 	end,
 })
 
--- ide like highlight when stopping cursor
-vim.api.nvim_create_autocmd("CursorHoldI", {
+-- clear highlights when moving cursor or pausing in insert mode
+vim.api.nvim_create_autocmd({ "CursorMoved", "CursorHoldI" }, {
 	group = "LspReferenceHighlight",
-	desc = "clear highlights when entering insert mode",
+	desc = "clear highlights when moving cursor or pausing in insert mode",
 	callback = function()
 		vim.lsp.buf.clear_references()
 	end,
