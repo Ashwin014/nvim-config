@@ -1,5 +1,3 @@
-require("mason").setup({})
-
 local ok, blink = pcall(require, "blink.cmp")
 local capabilities = ok and blink.get_lsp_capabilities() or vim.lsp.protocol.make_client_capabilities()
 vim.lsp.config("*", {
@@ -42,6 +40,7 @@ require("mason-lspconfig").setup({
 -- formatters / debuggers (non-LSP tools)
 require("mason-tool-installer").setup({
 	ensure_installed = { "stylua", "prettier", "debugpy", "js-debug-adapter", "codelldb" },
+	run_on_start = false,
 })
 
 vim.diagnostic.config({
