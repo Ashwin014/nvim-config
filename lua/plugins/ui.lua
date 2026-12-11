@@ -1,20 +1,18 @@
 return {
 	-- Themes
-	{ "ember-theme/nvim", name = "ember" },
-	{
-		"Mofiqul/vscode.nvim",
-		config = function()
-			require("config.colorschemes")
-		end,
-	},
-	{ "navarasu/onedark.nvim" },
-	{ "ellisonleao/gruvbox.nvim" },
-	{ "rezniqov/soviet.nvim" },
-	{ "ramojus/mellifluous.nvim" },
+	{ "ember-theme/nvim", name = "ember", lazy = true },
+	{ "Mofiqul/vscode.nvim", lazy = true },
+	{ "navarasu/onedark.nvim", lazy = true },
+	{ "ellisonleao/gruvbox.nvim", lazy = true },
+	{ "rezniqov/soviet.nvim", lazy = true },
+	{ "ramojus/mellifluous.nvim", lazy = true },
 	{
 		"daaanny90/zed.nvim",
 		lazy = false,
 		priority = 1000,
+		config = function()
+			require("config.colorschemes")
+		end,
 	},
 
 	-- UI

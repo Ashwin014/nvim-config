@@ -153,6 +153,9 @@ end
 --
 vim.api.nvim_create_autocmd("ColorScheme", {
 	callback = function()
+		if vim.v.vim_did_enter == 0 then
+			return
+		end
 		vim.schedule(function()
 			pcall(dofile, vim.fn.stdpath("config") .. "/lua/config/lualine.lua")
 			pcall(dofile, vim.fn.stdpath("config") .. "/lua/config/indent-blankline.lua")
