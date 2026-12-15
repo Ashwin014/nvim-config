@@ -50,11 +50,4 @@ return {
 	-- 		require("config.bufferline")
 	-- 	end,
 	-- },
-	{
-		"sphamba/smear-cursor.nvim",
-		event = "VeryLazy",
-		config = function()
-			require("config.smear-cursor")
-		end,
-	},
 }
