@@ -234,6 +234,10 @@
       "rev": "47b46a5b446f24b6c698ac994f6303c515d0732b",
       "src": "https://codeberg.org/navahas/sanzo.nvim"
     },
+    "smear-cursor.nvim": {
+      "rev": "f6cb57c342268177f719acc3968b9d8de3ecc969",
+      "src": "https://github.com/sphamba/smear-cursor.nvim"
+    },
     "snacks.nvim": {
       "rev": "882c996cf28183f4d63640de0b4c02ec886d01f2",
       "src": "https://github.com/folke/snacks.nvim"
