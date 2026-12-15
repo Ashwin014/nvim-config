@@ -8,15 +8,16 @@ require("telescope").setup({
 				flip_columns = 210,
 			},
 		},
-		vimgreps_arguments = {
-			"rg",
-			"--color=never",
-			"--no-heading",
-			"--with-filename",
-			"--line-number",
-			"--column",
-			"--smart-case",
-		},
+		-- enable Regex support in live_grep
+		-- vimgreps_arguments = {
+		-- 	"rg",
+		-- 	"--color=never",
+		-- 	"--no-heading",
+		-- 	"--with-filename",
+		-- 	"--line-number",
+		-- 	"--column",
+		-- 	"--smart-case",
+		-- },
 	},
 })
 
