@@ -7,6 +7,7 @@ return {
 			{ "<leader>F", desc = "Telescope: Find files in current buffer directory" },
 			{ "<leader>/", mode = { "n", "v" }, desc = "Telescope: Grep" },
 			{ "<leader>f", desc = "Telescope: Find files" },
+			{ "<leader><leader>", desc = "Telescope: Find files" },
 			{ "<leader>b", desc = "Telescope: Buffers" },
 			{ "<leader>o", desc = "Telescope: Recent files" },
 			{ "<leader>h", desc = "Telescope: Help" },

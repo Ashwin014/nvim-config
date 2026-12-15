@@ -8,6 +8,15 @@ require("telescope").setup({
 				flip_columns = 210,
 			},
 		},
+		vimgreps_arguments = {
+			"rg",
+			"--color=never",
+			"--no-heading",
+			"--with-filename",
+			"--line-number",
+			"--column",
+			"--smart-case",
+		},
 	},
 })
 
@@ -68,3 +77,5 @@ end
 
 map("n", "<leader>'", tb.resume, { desc = "Telescope: Resume" })
 map("n", "<leader>/", tb.live_grep, { desc = "Telescope: Grep" })
+
+map("n", "<leader><leader>", tb.find_files, { desc = "Telescope: Find files" })
