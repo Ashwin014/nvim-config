@@ -155,6 +155,11 @@ imap("<C-/>", "<Esc>gccA", { remap = true, silent = true, desc = "Toggle comment
 
 -- LINES --------------------------------------------------
 
+-- Goto line position
+nmap("gh", "0", { desc = "Goto line start" })
+nmap("gl", "$", { desc = "Goto line end" })
+nmap("gs", "^", { desc = "Goto first non-blank line" })
+
 -- Move line(s) up/down — Alt+Up/Down and Alt+j/e
 nmap("<A-Down>", "<cmd>m .+1<cr>==", { desc = "Move line down" })
 nmap("<A-Up>", "<cmd>m .-2<cr>==", { desc = "Move line up" })
