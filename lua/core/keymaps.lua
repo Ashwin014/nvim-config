@@ -180,7 +180,6 @@ vmap("<A-Up>", ":m '<-2<cr>gv=gv", { desc = "Move selection up" })
 vmap("<A-j>", ":m '>+1<cr>gv=gv", { desc = "Move selection down" })
 vmap("<A-k>", ":m '<-2<cr>gv=gv", { desc = "Move selection up" })
 
---
 -- sourced from https://www.reddit.com/r/neovim/comments/1gryk36/what_are_some_of_your_favorite_small_custom/
 -- nvmap("<left>", "zh")
 -- nvmap("<down>", "<c-e>")
@@ -205,8 +204,6 @@ vmap("<A-k>", ":m '<-2<cr>gv=gv", { desc = "Move selection up" })
 -- ========================================================
 -- UTILS
 -- ========================================================
--- map undo "U"
--- nmap("U", "<C-r>")
 
 imap("jk", "<Esc>")
 imap("jj", "<Esc>")
