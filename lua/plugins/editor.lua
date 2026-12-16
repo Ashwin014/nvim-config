@@ -2,7 +2,9 @@ return {
 	{
 		"smoka7/hop.nvim",
 		cmd = { "HopWord", "HopChar1", "HopLine" },
-		-- lazy = false,
+		keys = {
+			{ "gw", mode = { "n", "x", "o" }, desc = "Hop: Jump to word (labels)" },
+		},
 		config = function()
 			require("config.hop")
 		end,
