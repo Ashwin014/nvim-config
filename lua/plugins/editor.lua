@@ -40,6 +40,7 @@ return {
 	},
 	{
 		"windwp/nvim-autopairs",
+		event = "InsertEnter",
 		keys = { { "<leader>.tp", desc = "Toggle autopairs" } },
 		config = function()
 			require("config.autopairs")
