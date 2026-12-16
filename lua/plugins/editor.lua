@@ -4,6 +4,8 @@ return {
 		cmd = { "HopWord", "HopChar1", "HopLine" },
 		keys = {
 			{ "gw", mode = { "n", "x", "o" }, desc = "Hop: Jump to word (labels)" },
+			{ "gL", mode = { "n", "x", "o" }, desc = "Hop: Jump to line (labels)" },
+			{ "gC", mode = { "n", "x", "o" }, desc = "Hop: Jump to 2-char match" },
 		},
 		config = function()
 			require("config.hop")
