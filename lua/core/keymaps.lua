@@ -223,6 +223,8 @@ nmap("<leader>.c", function()
 	print("Copied relative path!")
 end, { desc = "Copy relative path" })
 
+nmap("<F6>", ":restart<CR>")
+
 -----------------------------------------------------------
 
 -- write + restart
