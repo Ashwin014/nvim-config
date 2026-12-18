@@ -84,7 +84,7 @@ vim.api.nvim_create_autocmd({ "CursorMoved", "CursorHoldI" }, {
 -- Terminal: <leader>t opens a split, <Esc><Esc> leaves terminal mode
 -- vim.keymap.set("n", "<leader>`", "<cmd>botright 12split | terminal<cr>", { desc = "Terminal" })
 vim.keymap.set("n", "<C-`>", "<cmd>botright 12split | terminal<cr>", { desc = "Terminal" })
--- vim.keymap.set("t", "<esc><esc>", "<c-\\><c-n>", { desc = "Exit terminal mode" })
+vim.keymap.set("t", "<esc><esc>", "<c-\\><c-n>", { desc = "Exit terminal mode" })
 
 --
 
@@ -112,6 +112,6 @@ local keys = { "<Up>", "<Down>", "<Left>", "<Right>" }
 
 for _, mode in ipairs(modes) do
 	for _, key in ipairs(keys) do
-		vim.keymap.set(mode, key, "<Nop>", { noremap = true, silent = true })
+		vim.keymap.set(mode, key, "<Nop>", { noremap = true, silent = true, desc = "Disable arrow keys" })
 	end
 end

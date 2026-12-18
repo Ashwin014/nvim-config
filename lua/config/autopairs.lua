@@ -1,6 +1,6 @@
 require("nvim-autopairs").setup({
 	enable_check_bracket_line = true,
-	disable_filetype = {}, -- unused when starting disabled, left here in case you re-enable per-filetype later
+	disable_filetype = {}, -- add filetypes here to turn autopairs off for them
 })
 
 vim.keymap.set("n", "<leader>.tp", function()

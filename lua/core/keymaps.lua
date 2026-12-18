@@ -7,14 +7,14 @@ local xmap = m.xmap
 -- leader is set in init.lua before this module loads
 
 -- map CAPSLOCK (F13) as Esc
-nmap("<F13>", "<Esc>")
-imap("<F13>", "<Esc>")
-vmap("<F13>", "<Esc>")
-xmap("<F13>", "<Esc>")
+nmap("<F13>", "<Esc>", { desc = "Escape (Caps Lock)" })
+imap("<F13>", "<Esc>", { desc = "Escape (Caps Lock)" })
+vmap("<F13>", "<Esc>", { desc = "Escape (Caps Lock)" })
+xmap("<F13>", "<Esc>", { desc = "Escape (Caps Lock)" })
 
-nmap("<C-c>", "<Esc>")
-imap("<C-c>", "<Esc>")
-vmap("<C-c>", "<Esc>")
+nmap("<C-c>", "<Esc>", { desc = "Escape" })
+imap("<C-c>", "<Esc>", { desc = "Escape" })
+vmap("<C-c>", "<Esc>", { desc = "Escape" })
 
 -- ========================================================
 -- WINDOW
@@ -25,10 +25,10 @@ vim.api.nvim_create_user_command("WR", "write | restart", {}) -- :write | restar
 vim.api.nvim_create_user_command("R", "restart", {})
 
 -- window navigation
-nmap("<C-h>", "<C-w>h")
-nmap("<C-l>", "<C-w>l")
-nmap("<C-j>", "<C-w>j")
-nmap("<C-k>", "<C-w>k")
+nmap("<C-h>", "<C-w>h", { desc = "Window left" })
+nmap("<C-l>", "<C-w>l", { desc = "Window right" })
+nmap("<C-j>", "<C-w>j", { desc = "Window down" })
+nmap("<C-k>", "<C-w>k", { desc = "Window up" })
 
 -- window resize
 nmap("<C-Up>", "<cmd>resize +10<cr>", { desc = "Resize up" })
@@ -114,39 +114,39 @@ nmap("]/", "n", { desc = "Next search match" })
 -- EDITOR
 -- ========================================================
 -- clear search highlight
-nmap("<Esc>", "<cmd>nohlsearch<CR>")
+nmap("<Esc>", "<cmd>nohlsearch<CR>", { desc = "Clear search highlight" })
 
 -- move selected lines down/up
-vmap("J", ":m '>+1<CR>gv=gv")
-vmap("K", ":m '<-2<CR>gv=gv")
+vmap("J", ":m '>+1<CR>gv=gv", { desc = "Move selection down" })
+vmap("K", ":m '<-2<CR>gv=gv", { desc = "Move selection up" })
 -- keep selection when indenting
-vmap("<", "<gv")
-vmap(">", ">gv")
+vmap("<", "<gv", { desc = "Indent selection left" })
+vmap(">", ">gv", { desc = "Indent selection right" })
 
 -- keep cursor centered on scroll
-nmap("<C-d>", "<C-d>zz")
-nmap("<C-u>", "<C-u>zz")
-nmap("<C-f>", "<C-f>zz")
-nmap("<C-b>", "<C-b>zz")
+nmap("<C-d>", "<C-d>zz", { desc = "Scroll down and center" })
+nmap("<C-u>", "<C-u>zz", { desc = "Scroll up and center" })
+nmap("<C-f>", "<C-f>zz", { desc = "Page down and center" })
+nmap("<C-b>", "<C-b>zz", { desc = "Page up and center" })
 -- same for search jumps
-nmap("n", "nzzzv")
-nmap("N", "Nzzzv")
+nmap("n", "nzzzv", { desc = "Next search match (center)" })
+nmap("N", "Nzzzv", { desc = "Previous search match (center)" })
 
-nmap("G", "Gzz")
+nmap("G", "Gzz", { desc = "Goto last line (center)" })
 
-nmap("{", "{zz")
-nmap("}", "}zz")
+nmap("{", "{zz", { desc = "Previous paragraph (center)" })
+nmap("}", "}zz", { desc = "Next paragraph (center)" })
 
 -- xmap("<leader>p", '"_dP', { desc = "paste over selection without losing your yank" })
 -- keep last yanked when pasting
-vmap("p", '"_dP', { noremap = true, silent = true })
+vmap("p", '"_dP', { noremap = true, silent = true, desc = "Paste over selection without losing yank" })
 
 -- TEXT ---------------------------------------------------
 
 nmap("<leader>.a", "gg<S-v>G", { desc = "Select all text" })
 
 -- delete single character without copying into register/clipboard
-nmap("x", '"_x', { noremap = true, silent = true })
+nmap("x", '"_x', { noremap = true, silent = true, desc = "Delete char without yanking" })
 
 -- Toggle comment
 nmap("<C-/>", "gcc", { remap = true, silent = true, desc = "Toggle comment" })
@@ -205,8 +205,8 @@ vmap("<A-k>", ":m '<-2<cr>gv=gv", { desc = "Move selection up" })
 -- UTILS
 -- ========================================================
 
-imap("jk", "<Esc>")
-imap("jj", "<Esc>")
+imap("jk", "<Esc>", { desc = "Escape to normal mode" })
+imap("jj", "<Esc>", { desc = "Escape to normal mode" })
 
 -- Video, audio and everything else: open with the system app.
 -- `gx` (native) opens the URL/file under the cursor; in Oil, `gx` opens the file.
@@ -223,7 +223,7 @@ nmap("<leader>.c", function()
 	print("Copied relative path!")
 end, { desc = "Copy relative path" })
 
-nmap("<F5>", ":restart<CR>")
+nmap("<F5>", ":restart<CR>", { desc = "Restart Neovim" })
 
 -----------------------------------------------------------
 
@@ -234,7 +234,7 @@ vim.api.nvim_create_user_command("Wr", "write | source %", {})
 -- Mouse TEMP
 
 -- Ctrl+click: go to definition
-vim.keymap.set("n", "<C-LeftMouse>", "<LeftMouse><cmd>lua vim.lsp.buf.definition()<CR>")
+vim.keymap.set("n", "<C-LeftMouse>", "<LeftMouse><cmd>lua vim.lsp.buf.definition()<CR>", { desc = "Go to definition (mouse)" })
 
 -- Right-click: hover docs
-vim.keymap.set("n", "<RightMouse>", "<LeftMouse><cmd>lua vim.lsp.buf.hover()<CR>")
+vim.keymap.set("n", "<RightMouse>", "<LeftMouse><cmd>lua vim.lsp.buf.hover()<CR>", { desc = "Hover docs (mouse)" })
