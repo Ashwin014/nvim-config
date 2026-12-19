@@ -124,18 +124,18 @@ vmap("<", "<gv", { desc = "Indent selection left" })
 vmap(">", ">gv", { desc = "Indent selection right" })
 
 -- keep cursor centered on scroll
-nmap("<C-d>", "<C-d>zz", { desc = "Scroll down and center" })
-nmap("<C-u>", "<C-u>zz", { desc = "Scroll up and center" })
-nmap("<C-f>", "<C-f>zz", { desc = "Page down and center" })
-nmap("<C-b>", "<C-b>zz", { desc = "Page up and center" })
--- same for search jumps
-nmap("n", "nzzzv", { desc = "Next search match (center)" })
-nmap("N", "Nzzzv", { desc = "Previous search match (center)" })
-
-nmap("G", "Gzz", { desc = "Goto last line (center)" })
-
-nmap("{", "{zz", { desc = "Previous paragraph (center)" })
-nmap("}", "}zz", { desc = "Next paragraph (center)" })
+-- nmap("<C-d>", "<C-d>zz", { desc = "Scroll down and center" })
+-- nmap("<C-u>", "<C-u>zz", { desc = "Scroll up and center" })
+-- nmap("<C-f>", "<C-f>zz", { desc = "Page down and center" })
+-- nmap("<C-b>", "<C-b>zz", { desc = "Page up and center" })
+-- -- same for search jumps
+-- nmap("n", "nzzzv", { desc = "Next search match (center)" })
+-- nmap("N", "Nzzzv", { desc = "Previous search match (center)" })
+--
+-- nmap("G", "Gzz", { desc = "Goto last line (center)" })
+--
+-- nmap("{", "{zz", { desc = "Previous paragraph (center)" })
+-- nmap("}", "}zz", { desc = "Next paragraph (center)" })
 
 -- xmap("<leader>p", '"_dP', { desc = "paste over selection without losing your yank" })
 -- keep last yanked when pasting
@@ -233,7 +233,12 @@ vim.api.nvim_create_user_command("Wr", "write | source %", {})
 -- Mouse TEMP
 
 -- Ctrl+click: go to definition
-vim.keymap.set("n", "<C-LeftMouse>", "<LeftMouse><cmd>lua vim.lsp.buf.definition()<CR>", { desc = "Go to definition (mouse)" })
+vim.keymap.set(
+	"n",
+	"<C-LeftMouse>",
+	"<LeftMouse><cmd>lua vim.lsp.buf.definition()<CR>",
+	{ desc = "Go to definition (mouse)" }
+)
 
 -- Right-click: hover docs
 vim.keymap.set("n", "<RightMouse>", "<LeftMouse><cmd>lua vim.lsp.buf.hover()<CR>", { desc = "Hover docs (mouse)" })
