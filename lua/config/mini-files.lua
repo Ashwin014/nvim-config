@@ -8,6 +8,8 @@ require("mini.files").setup({
 	windows = {
 		-- Show a preview of the file or folder under the cursor.
 		preview = true,
+		-- Width of the preview window in columns.
+		width_preview = 60,
 	},
 })
 
