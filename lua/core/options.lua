@@ -29,7 +29,7 @@ o.conceallevel = 1
 o.completeopt = "menu,menuone,noselect,fuzzy"
 o.path = ".,**"
 o.undofile = true
-o.sessionoptions:remove("folds") -- crease.nvim remembers closed folds itself
+vim.opt.sessionoptions:remove("folds") -- crease.nvim remembers closed folds itself
 o.winborder = "rounded"
 -- o.cmdheight = 0 -- hides cmdline behind statusline
 o.inccommand = "split"
