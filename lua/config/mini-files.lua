@@ -2,6 +2,12 @@ require("mini.files").setup({
 	options = {
 		-- Oil keeps handling directory arguments; mini.files opens from the keymap.
 		use_as_default_explorer = false,
+		-- Move deleted files to the trash folder instead of deleting them for good.
+		permanent_delete = false,
+	},
+	windows = {
+		-- Show a preview of the file or folder under the cursor.
+		preview = true,
 	},
 })
 
