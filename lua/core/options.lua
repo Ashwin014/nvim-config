@@ -44,5 +44,5 @@ o.ttimeoutlen = 10
 -- o.list = true
 -- o.listchars:append("leadmultispace:·")
 -- o.listchars:append("space:·")
-o.scrolloff = 999
+-- o.scrolloff = 999
 -- o.cursorline = true
