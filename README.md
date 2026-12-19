@@ -1,6 +1,6 @@
 # Neovim Config
 
-Refactored structure:
+Directory structure:
 
 - `init.lua` — bootstrap: sets leader, requires core, then lazy.nvim.
 - `lua/core/` — options, keymaps, autocmds (general), map helper.
@@ -11,12 +11,3 @@ Refactored structure:
 
 1. Add spec to the appropriate `lua/plugins/<category>.lua`.
 2. Add setup in `lua/config/<name>.lua` and wire via `config = function() require("config.<name>").setup() end` (or current side-effect style).
-
-## Formatting
-
-`stylua .` (config in `stylua.toml`).
-`selene .` (config in `selene.toml`).
-
-## Health
-
-Run `:checkhealth` after changes.
