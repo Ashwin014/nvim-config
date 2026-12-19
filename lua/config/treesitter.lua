@@ -38,11 +38,8 @@ vim.api.nvim_create_autocmd("FileType", {
 		-- silently skips filetypes without a parser
 		if pcall(vim.treesitter.start, ev.buf) then
 			vim.bo[ev.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
-			vim.wo[0][0].foldexpr = "v:lua.vim.treesitter.foldexpr()"
-			vim.wo[0][0].foldmethod = "expr"
 		end
 	end,
 })
-vim.o.foldlevelstart = 999
 
 require("treesitter-context").setup({ max_lines = 3 })
