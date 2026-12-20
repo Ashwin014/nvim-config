@@ -110,6 +110,7 @@ local colorscheme_for = {
 	vscode = "vscode",
 	school = "school",
 	mellifluous = "mellifluous",
+	compline = "compline",
 	["onedark-zed"] = "onedark-zed",
 	["zed-one-dark"] = "zed-one-dark",
 }
@@ -190,12 +191,13 @@ vim.api.nvim_create_autocmd("FocusGained", {
 -- Activate ember at startup.
 -- M.apply("ember")
 -- M.apply("vscode")
-M.apply("soviet")
+-- M.apply("soviet")
 -- M.apply("mellifluous")
 
 -- These themes is fine as one theme. Okay in light/dark
 -- M.apply("school")
 -- M.apply("onedark-zed")
+M.apply("compline")
 
 -- M.apply("zed-one-dark")
 
