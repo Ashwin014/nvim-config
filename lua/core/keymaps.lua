@@ -110,6 +110,10 @@ end, { desc = "Next error" })
 nmap("[/", "N", { desc = "Previous search match" })
 nmap("]/", "n", { desc = "Next search match" })
 
+-- Folding
+
+nmap("[f", "zk", { desc = "Previous fold" })
+nmap("]f", "zj", { desc = "Next fold" })
 -- ========================================================
 -- EDITOR
 -- ========================================================
