@@ -88,44 +88,6 @@ vim.keymap.set("t", "<esc><esc>", "<c-\\><c-n>", { desc = "Exit terminal mode" }
 
 --
 
--- -- auto saving --
--- -- Create an augroup to manage auto-save autocommands cleanly
--- local autosave_group = vim.api.nvim_create_augroup("AutoSaveGroup", { clear = true })
---
--- vim.api.nvim_create_autocmd({ "TextChanged", "InsertLeave", "FocusLost" }, {
--- 	group = autosave_group,
--- 	pattern = "*",
--- 	callback = function()
--- 		-- Ensure the buffer is modifiable, has a file name, and has unsaved changes
--- 		if vim.bo.modifiable and vim.fn.empty(vim.fn.expand("%:t")) == 0 and vim.bo.modified then
--- 			-- Use silent! to prevent annoying errors for read-only or special files
--- 			vim.cmd("silent! update")
--- 		end
--- 	end,
--- })
-
-local group = vim.api.nvim_create_augroup("AutoSaveGroup", { clear = true })
-
-vim.api.nvim_create_autocmd({ "TextChanged", "InsertLeave", "BufLeave", "FocusLost" }, {
-	group = group,
-	nested = true, -- lets BufWritePre/Post run (format on save, etc.)
-	callback = function(args)
-		local buf = args.buf
-		local bo = vim.bo[buf]
-
-		if bo.buftype ~= "" or bo.readonly or not bo.modifiable then
-			return
-		end
-		if vim.api.nvim_buf_get_name(buf) == "" then
-			return
-		end
-
-		vim.api.nvim_buf_call(buf, function()
-			vim.cmd("silent update")
-		end)
-	end,
-})
-
 -- Disable arrow keys to build hjkl muscle memory
 local modes = { "n", "v" }
 local keys = { "<Up>", "<Down>", "<Left>", "<Right>" }
