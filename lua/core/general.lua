@@ -115,3 +115,13 @@ for _, mode in ipairs(modes) do
 		vim.keymap.set(mode, key, "<Nop>", { noremap = true, silent = true, desc = "Disable arrow keys" })
 	end
 end
+
+--
+
+vim.api.nvim_create_user_command("Web", function(o)
+	local out = vim.fn.systemlist({ "curl.exe", "-sL", "https://defuddle.md/" .. o.args })
+	vim.cmd("enew")
+	vim.api.nvim_buf_set_lines(0, 0, -1, false, out)
+	vim.bo.buftype = "nofile"
+	vim.bo.filetype = "markdown"
+end, { nargs = 1 })
