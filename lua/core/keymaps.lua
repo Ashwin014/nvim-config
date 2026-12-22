@@ -275,3 +275,11 @@ end, { nargs = "+", complete = "command" })
 
 -- Delete blank lines
 cmd("NoBlank", "keeppatterns g/^\\s*$/d", {})
+
+-- Open the current folder in Explorer
+cmd("Explore", function()
+	vim.ui.open(vim.fn.expand("%:p:h"))
+end, {})
+
+-- Toggle line wrap
+cmd("Wrap", "set wrap!", {})
