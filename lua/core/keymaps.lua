@@ -283,3 +283,40 @@ end, {})
 
 -- Toggle line wrap
 cmd("Wrap", "set wrap!", {})
+
+vim.api.nvim_create_user_command("BufOnly", function(opts)
+	local current = vim.api.nvim_get_current_buf()
+	local deleted = 0
+	for _, buf in ipairs(vim.api.nvim_list_bufs()) do
+		if buf ~= current and vim.api.nvim_buf_is_loaded(buf) then
+			local ok = pcall(vim.api.nvim_buf_delete, buf, { force = opts.bang })
+			if ok then
+				deleted = deleted + 1
+			end
+		end
+	end
+	vim.notify("Closed " .. deleted .. " buffers", vim.log.levels.INFO)
+end, { bang = true, desc = "Delete all buffers except current" })
+
+--
+vim.api.nvim_create_user_command("Rename", function(opts)
+	local old_path = vim.api.nvim_buf_get_name(0)
+	if old_path == "" then
+		vim.notify("Cannot rename an unnamed buffer", vim.log.levels.ERROR)
+		return
+	end
+	local dir = vim.fn.fnamemodify(old_path, ":h")
+	local new_path = vim.fs.normalize(dir .. "/" .. opts.args)
+	local ok, err = vim.uv.fs_rename(old_path, new_path)
+	if not ok then
+		vim.notify("Rename failed: " .. tostring(err), vim.log.levels.ERROR)
+		return
+	end
+	vim.api.nvim_buf_set_name(0, new_path)
+	vim.cmd.write({ bang = true })
+	vim.notify("Renamed to " .. opts.args, vim.log.levels.INFO)
+end, {
+	nargs = 1,
+	complete = "file",
+	desc = "Rename current file on disk and update buffer",
+})
