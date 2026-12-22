@@ -118,6 +118,8 @@ nmap("]f", "zj", { desc = "Next fold" })
 -- ========================================================
 -- EDITOR
 -- ========================================================
+nmap("<leader>w", ":write<CR>", { desc = "Save file" })
+
 -- clear search highlight
 nmap("<Esc>", "<cmd>nohlsearch<CR>", { desc = "Clear search highlight" })
 
