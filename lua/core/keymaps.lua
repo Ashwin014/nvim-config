@@ -266,13 +266,6 @@ cmd("Config", "edit $MYVIMRC", {})
 -- Empty throwaway buffer
 cmd("Scratch", "enew | setlocal buftype=nofile bufhidden=wipe", {})
 
--- Show any command's output in a buffer, e.g. :Out messages
-cmd("Out", function(o)
-	local out = vim.fn.execute(o.args)
-	vim.cmd("new | setlocal buftype=nofile bufhidden=wipe")
-	vim.api.nvim_buf_set_lines(0, 0, -1, false, vim.split(out, "\n"))
-end, { nargs = "+", complete = "command" })
-
 -- Delete blank lines
 cmd("NoBlank", "keeppatterns g/^\\s*$/d", {})
 

@@ -188,7 +188,7 @@ vim.api.nvim_create_autocmd("FocusGained", {
 -- #endregion
 
 -- Activate ember at startup.
-M.apply("ember")
+-- M.apply("ember")
 -- M.apply("vscode")
 -- M.apply("soviet")
 -- M.apply("mellifluous")
@@ -197,7 +197,7 @@ M.apply("ember")
 -- M.apply("school")
 -- M.apply("onedark-zed")
 
--- M.apply("zed-one-dark")
+M.apply("zed-one-dark")
 
 require("config.transparency")
 
