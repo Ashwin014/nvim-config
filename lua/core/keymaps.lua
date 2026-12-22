@@ -242,3 +242,36 @@ vim.keymap.set(
 
 -- Right-click: hover docs
 vim.keymap.set("n", "<RightMouse>", "<LeftMouse><cmd>lua vim.lsp.buf.hover()<CR>", { desc = "Hover docs (mouse)" })
+
+--
+-- -----------------------------------------------------------------
+-- user commands
+-- -----------------------------------------------------------------
+local cmd = vim.api.nvim_create_user_command
+
+-- Trim trailing spaces
+cmd("Trim", [[keeppatterns %s/\s\+$//e]], {})
+
+-- Copy the file's full path
+cmd("CopyPath", function()
+	vim.fn.setreg("+", vim.fn.expand("%:p"))
+end, {})
+
+-- cd to the current file's folder
+cmd("Here", "cd %:p:h", {})
+
+-- Open your config
+cmd("Config", "edit $MYVIMRC", {})
+
+-- Empty throwaway buffer
+cmd("Scratch", "enew | setlocal buftype=nofile bufhidden=wipe", {})
+
+-- Show any command's output in a buffer, e.g. :Out messages
+cmd("Out", function(o)
+	local out = vim.fn.execute(o.args)
+	vim.cmd("new | setlocal buftype=nofile bufhidden=wipe")
+	vim.api.nvim_buf_set_lines(0, 0, -1, false, vim.split(out, "\n"))
+end, { nargs = "+", complete = "command" })
+
+-- Delete blank lines
+cmd("NoBlank", "keeppatterns g/^\\s*$/d", {})
