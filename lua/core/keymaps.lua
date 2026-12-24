@@ -226,10 +226,27 @@ end, { desc = "Copy relative path" })
 
 nmap("<F5>", "<cmd>restart<CR>", { desc = "Restart Neovim" })
 
-nmap("<leader>.tn", function()
-	local on = not (vim.wo.number or vim.wo.relativenumber)
-	vim.wo.number, vim.wo.relativenumber = on, on
+-- nmap("<leader>.tn", function()
+-- 	local on = not (vim.wo.number or vim.wo.relativenumber)
+-- 	vim.wo.number, vim.wo.relativenumber = on, on
+-- end, { desc = "Toggle line numbers" })
+
+-- Toggle line numbers (normal & relative - persistent version)
+local function apply(on)
+	vim.o.number, vim.o.relativenumber = on, on
+end
+
+vim.keymap.set("n", "<leader>.tn", function()
+	vim.g.LINENR = not (vim.wo.number or vim.wo.relativenumber)
+	apply(vim.g.LINENR)
 end, { desc = "Toggle line numbers" })
+
+-- ShaDa loads after init.lua, so read it on VimEnter
+vim.api.nvim_create_autocmd("VimEnter", {
+	callback = function()
+		apply(vim.g.LINENR ~= false)
+	end,
+})
 
 -----------------------------------------------------------
 

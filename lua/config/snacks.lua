@@ -72,9 +72,39 @@ require("snacks").setup({
 ---------------------------------------------------------------------
 -- Keymaps
 ---------------------------------------------------------------------
+local zen_opts = {
+	win = { width = 80 },
+	toggles = { dim = false },
+	on_open = function()
+		vim.g.ZEN = 1
+	end,
+	on_close = function()
+		vim.g.ZEN = 0
+	end,
+}
+
+map("n", "<leader>z", function()
+	Snacks.zen(zen_opts)
+end, { desc = "Snacks: Zen mode" })
+
+-- restore on the first real file, so it never covers the dashboard
+vim.api.nvim_create_autocmd("BufWinEnter", {
+	callback = function(ev)
+		if vim.bo[ev.buf].buftype ~= "" or ev.file == "" then
+			return
+		end
+		if vim.g.ZEN == 1 then
+			vim.schedule(function()
+				Snacks.zen(zen_opts)
+			end)
+		end
+		return true -- run once
+	end,
+})
+
 local maps = {
 	ui = { fn = Snacks.image.hover, desc = "Preview image under cursor" },
-	z = { fn = Snacks.zen, args = { win = { width = 80 }, toggles = { dim = false } }, desc = "Zen mode" }, -- change 100 to set the text width
+	-- z = { fn = Snacks.zen, args = { win = { width = 80 }, toggles = { dim = false } }, desc = "Zen mode" }, -- change 100 to set the text width
 	-- fi = {
 	-- 	fn = Snacks.picker.files,
 	-- 	args = { ft = { "png", "jpg", "jpeg", "gif", "webp", "bmp", "pdf" } },
