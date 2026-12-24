@@ -227,7 +227,8 @@ end, { desc = "Copy relative path" })
 nmap("<F5>", "<cmd>restart<CR>", { desc = "Restart Neovim" })
 
 nmap("<leader>.tn", function()
-	vim.wo.number = not vim.wo.number
+	local on = not (vim.wo.number or vim.wo.relativenumber)
+	vim.wo.number, vim.wo.relativenumber = on, on
 end, { desc = "Toggle line numbers" })
 
 -----------------------------------------------------------
