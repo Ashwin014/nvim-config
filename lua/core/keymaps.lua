@@ -118,7 +118,7 @@ nmap("]f", "zj", { desc = "Next fold" })
 -- ========================================================
 -- EDITOR
 -- ========================================================
-nmap("<leader>w", ":write<CR>", { desc = "Save file" })
+nmap("<leader>w", "<cmd>write<CR>", { desc = "Save file" })
 
 -- clear search highlight
 nmap("<Esc>", "<cmd>nohlsearch<CR>", { desc = "Clear search highlight" })
@@ -224,7 +224,11 @@ nmap("<leader>.c", function()
 	print("Copied relative path!")
 end, { desc = "Copy relative path" })
 
-nmap("<F5>", ":restart<CR>", { desc = "Restart Neovim" })
+nmap("<F5>", "<cmd>restart<CR>", { desc = "Restart Neovim" })
+
+nmap("<leader>.tn", function()
+	vim.wo.number = not vim.wo.number
+end, { desc = "Toggle line numbers" })
 
 -----------------------------------------------------------
 
