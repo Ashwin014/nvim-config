@@ -72,18 +72,21 @@ require("snacks").setup({
 ---------------------------------------------------------------------
 -- Keymaps
 ---------------------------------------------------------------------
+local zen_open = false -- runtime state, not persisted
+
 local zen_opts = {
-	win = { width = 80 },
+	win = { width = 100 },
 	toggles = { dim = false },
 	on_open = function()
-		vim.g.ZEN = 1
+		zen_open = true
 	end,
 	on_close = function()
-		vim.g.ZEN = 0
+		zen_open = false
 	end,
 }
 
 map("n", "<leader>z", function()
+	vim.g.ZEN = zen_open and 0 or 1 -- saved preference
 	Snacks.zen(zen_opts)
 end, { desc = "Snacks: Zen mode" })
 
