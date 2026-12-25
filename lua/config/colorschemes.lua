@@ -121,17 +121,18 @@ local M = {}
 
 -- Default comment foreground colors. A theme can override these below.
 local default_comment_colors = {
-	dark = "#7c7c7c",
+	dark = "#4F5258",
 	light = "#6b7280",
 }
 
 -- Add custom comment colors per theme here. Keys can be a theme key or a
 -- colorscheme name. Each entry can set `dark`, `light`, or both.
 local comment_colors = {
-	vscode = { dark = "#696969", light = "#969696" },
+	vscode = { dark = "#5A5A5A", light = "#969696" },
 	ember = { dark = "#5e584b", light = "#918670" },
 	mellifluous = { dark = "#525252", light = "#919191" },
 	soviet = { dark = "#4D4C3F", light = "#9D987C" },
+	["zed-one-dark"] = { dark = "#efefef", light = "#ff00ff" },
 }
 
 local function resolve_theme_key(name)
@@ -241,7 +242,7 @@ vim.api.nvim_create_autocmd("FocusGained", {
 
 -- Activate ember at startup.
 -- M.apply("ember")
-M.apply("vscode")
+-- M.apply("vscode")
 -- M.apply("soviet")
 -- M.apply("mellifluous")
 
@@ -249,7 +250,7 @@ M.apply("vscode")
 -- M.apply("school")
 -- M.apply("onedark-zed")
 
--- M.apply("zed-one-dark")
+M.apply("zed-one-dark")
 
 require("config.transparency")
 
