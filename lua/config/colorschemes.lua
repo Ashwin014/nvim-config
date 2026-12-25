@@ -119,19 +119,16 @@ local colorscheme_for = {
 --
 local M = {}
 
--- Default comment foreground colors for dark and light mode. A theme can
--- override its color in `comment_colors` below.
-local default_comment_color = function(bg)
-	if bg == "light" then
-		return "#6b7280"
-	end
-	return "#7c7c7c"
-end
+-- Default comment foreground colors. A theme can override these below.
+local default_comment_colors = {
+	dark = "#7c7c7c",
+	light = "#6b7280",
+}
 
--- Add a custom comment color per theme here. Keys can be a theme key or a
--- colorscheme name. Values can be a hex string or a function(bg).
+-- Add custom comment colors per theme here. Keys can be a theme key or a
+-- colorscheme name. Each entry can set `dark`, `light`, or both.
 local comment_colors = {
-	-- vscode = "#6A9955",
+	vscode = { dark = "#696969", light = "#969696" },
 }
 
 local function resolve_theme_key(name)
@@ -151,15 +148,9 @@ local function apply_comment_color()
 	if not comment_colors[key] then
 		key = M.current_theme
 	end
-	local entry = comment_colors[key]
-	local color
-	if type(entry) == "function" then
-		color = entry(vim.o.background)
-	elseif type(entry) == "string" then
-		color = entry
-	else
-		color = default_comment_color(vim.o.background)
-	end
+	local entry = comment_colors[key] or {}
+	local bg = vim.o.background == "light" and "light" or "dark"
+	local color = entry[bg] or default_comment_colors[bg]
 	if color then
 		vim.api.nvim_set_hl(0, "Comment", { fg = color, italic = true })
 		vim.api.nvim_set_hl(0, "@comment", { fg = color, italic = true })
