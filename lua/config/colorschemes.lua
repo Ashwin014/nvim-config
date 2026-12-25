@@ -204,7 +204,6 @@ require("config.transparency")
 -- Remove BG of inlay hints to match zed-one-dark them
 local function set_hint_hl()
 	vim.api.nvim_set_hl(0, "LspInlayHint", { fg = "#5D636F", bg = "NONE", italic = true })
-	vim.api.nvim_set_hl(0, "@comment", { fg = "#606060" })
 end
 set_hint_hl()
 vim.api.nvim_create_autocmd("ColorScheme", { callback = set_hint_hl })
