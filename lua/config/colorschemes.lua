@@ -115,7 +115,57 @@ local colorscheme_for = {
 }
 -- #endregion
 
+-- #region comment colors
+--
 local M = {}
+
+-- Default comment foreground colors for dark and light mode. A theme can
+-- override its color in `comment_colors` below.
+local default_comment_color = function(bg)
+	if bg == "light" then
+		return "#6b7280"
+	end
+	return "#7c7c7c"
+end
+
+-- Add a custom comment color per theme here. Keys can be a theme key or a
+-- colorscheme name. Values can be a hex string or a function(bg).
+local comment_colors = {
+	-- vscode = "#6A9955",
+}
+
+local function resolve_theme_key(name)
+	if not name then
+		return nil
+	end
+	for key, scheme in pairs(colorscheme_for) do
+		if scheme == name then
+			return key
+		end
+	end
+	return name
+end
+
+local function apply_comment_color()
+	local key = resolve_theme_key(vim.g.colors_name)
+	if not comment_colors[key] then
+		key = M.current_theme
+	end
+	local entry = comment_colors[key]
+	local color
+	if type(entry) == "function" then
+		color = entry(vim.o.background)
+	elseif type(entry) == "string" then
+		color = entry
+	else
+		color = default_comment_color(vim.o.background)
+	end
+	if color then
+		vim.api.nvim_set_hl(0, "Comment", { fg = color, italic = true })
+		vim.api.nvim_set_hl(0, "@comment", { fg = color, italic = true })
+	end
+end
+-- #endregion
 
 --- Apply a theme keyed by `name`.  Sets `vim.o.background` first (required
 -- by ember-auto before it loads), runs that theme's setup, then loads the
@@ -137,6 +187,7 @@ function M.apply(name, bg)
 	end
 
 	M.current_theme = name
+	apply_comment_color()
 
 	if not bg then
 		detect_system_background(function(new_bg)
@@ -163,6 +214,13 @@ vim.api.nvim_create_autocmd("ColorScheme", {
 	end,
 })
 -- #endregion
+
+-- Keep comment foreground color after every colorscheme change.
+vim.api.nvim_create_autocmd("ColorScheme", {
+	callback = function()
+		vim.schedule(apply_comment_color)
+	end,
+})
 
 -- #region follow system theme while Neovim is open
 --
