@@ -130,7 +130,8 @@ local default_comment_colors = {
 local comment_colors = {
 	vscode = { dark = "#696969", light = "#969696" },
 	ember = { dark = "#5e584b", light = "#918670" },
-	mellifluous = { dark = "#696969", light = "#ffff00" },
+	mellifluous = { dark = "#525252", light = "#919191" },
+	soviet = { dark = "#4D4C3F", light = "#9D987C" },
 }
 
 local function resolve_theme_key(name)
@@ -240,9 +241,9 @@ vim.api.nvim_create_autocmd("FocusGained", {
 
 -- Activate ember at startup.
 -- M.apply("ember")
--- M.apply("vscode")
+M.apply("vscode")
 -- M.apply("soviet")
-M.apply("mellifluous")
+-- M.apply("mellifluous")
 
 -- These themes is fine as one theme. Okay in light/dark
 -- M.apply("school")
