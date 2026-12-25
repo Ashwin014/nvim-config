@@ -132,7 +132,7 @@ local comment_colors = {
 	ember = { dark = "#5e584b", light = "#918670" },
 	mellifluous = { dark = "#525252", light = "#919191" },
 	soviet = { dark = "#4D4C3F", light = "#9D987C" },
-	["zed-one-dark"] = { dark = "#efefef", light = "#ff00ff" },
+	["zed-one-dark"] = { dark = "#4E5A5F", light = "#4E5A5F" },
 }
 
 local function resolve_theme_key(name)
@@ -244,13 +244,13 @@ vim.api.nvim_create_autocmd("FocusGained", {
 -- M.apply("ember")
 -- M.apply("vscode")
 -- M.apply("soviet")
--- M.apply("mellifluous")
+M.apply("mellifluous")
 
 -- These themes is fine as one theme. Okay in light/dark
 -- M.apply("school")
 -- M.apply("onedark-zed")
 
-M.apply("zed-one-dark")
+-- M.apply("zed-one-dark")
 
 require("config.transparency")
 
