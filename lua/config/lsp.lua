@@ -15,6 +15,8 @@ vim.lsp.config("lua_ls", {
 	},
 })
 
+--
+
 vim.lsp.codelens.enable(true)
 
 local lenses = {
@@ -26,6 +28,8 @@ vim.lsp.config(
 	"ts_ls",
 	{ settings = { typescript = lenses, javascript = { referencesCodeLens = { enabled = true } } } }
 )
+
+--
 
 -- installs servers and auto-enables them via vim.lsp.enable
 require("mason-lspconfig").setup({
