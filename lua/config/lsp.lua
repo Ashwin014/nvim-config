@@ -104,3 +104,6 @@ vim.lsp.enable("ahk2")
 vim.filetype.add({
 	extension = { ahk = "autohotkey" },
 })
+
+--
+vim.lsp.codelens.enable(true)
