@@ -1,6 +1,4 @@
--- ------------------------------------------------------------------
 -- Jump to label (Helix `gw` style)
--- ------------------------------------------------------------------
 require("hop").setup({ keys = "etovxqpdygfblzhckisuran" })
 local hop = require("hop")
 local map = vim.keymap.set
