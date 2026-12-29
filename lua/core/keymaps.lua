@@ -31,10 +31,10 @@ nmap("<C-j>", "<C-w>j", { desc = "Window down" })
 nmap("<C-k>", "<C-w>k", { desc = "Window up" })
 
 -- window resize
-nmap("<C-Up>", "<cmd>resize +4<cr>", { desc = "Resize up" })
-nmap("<C-Down>", "<cmd>resize -4<cr>", { desc = "Resize down" })
-nmap("<C-Left>", "<cmd>vertical resize -4<cr>", { desc = "Resize left" })
-nmap("<C-Right>", "<cmd>vertical resize +4<cr>", { desc = "Resize right" })
+nmap("<C-Up>", "<cmd>resize +2<cr>", { desc = "Resize up" })
+nmap("<C-Down>", "<cmd>resize -2<cr>", { desc = "Resize down" })
+nmap("<C-Left>", "<cmd>vertical resize -2<cr>", { desc = "Resize left" })
+nmap("<C-Right>", "<cmd>vertical resize +2<cr>", { desc = "Resize right" })
 
 -----------------------------------------------------------
 
